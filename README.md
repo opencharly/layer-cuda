@@ -57,8 +57,7 @@ ls /usr/lib64/libcudart.so*
 - `charly.yml` — the `cuda:` candy entity: the `require:` deps, the per-distro
   package arms and repos, the `CUDA_HOME` env, the stitch + extract `plan:`
   steps, and the `check:` assertions, plus the embedded `skill:` entity.
-- `CHANGELOG/` — per-CalVer release notes.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
