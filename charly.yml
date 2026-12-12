@@ -9,6 +9,14 @@ cuda:
             into the same /usr-rooted paths, so every downstream GPU consumer
             compiles against one layout regardless of distro. Each artifact is a
             real file or library on disk, so its presence is directly verifiable.
+        need:
+            # The toolkit runs on an NVIDIA GPU, so every deployment that composes it needs one
+            # (D-CAP-6): the grant gives a deployment only the devices its stack needs (D-HW-1),
+            # and this need is what grants the NVIDIA GPU — through the CDI device on a pod,
+            # through passthrough on a VM. It names the capability, not the driver, so it holds
+            # for every substrate (the driver's own home is the box, below).
+            gpu:
+                nvidia: {}
         require:
             # NO `layer-nvidia` HERE, DELIBERATELY. This layer is the CUDA TOOLKIT; layer-nvidia
             # is the DRIVER, and the two are different substrates' contracts, so a `require:`
